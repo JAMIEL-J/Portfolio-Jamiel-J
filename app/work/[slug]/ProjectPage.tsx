@@ -82,8 +82,12 @@ export default function ProjectPage({ slug }: { slug: string }) {
       </section>
 
       {/* gallery */}
-      <section className="mx-auto max-w-6xl space-y-4 px-4 sm:px-10">
-        {project.gallery.map((g, k) => (
+      {(() => {
+        const galleryImages = project.gallery.filter((g) => g !== project.img);
+        if (galleryImages.length === 0) return null;
+        return (
+          <section className="mx-auto max-w-6xl space-y-4 px-4 sm:px-10">
+            {galleryImages.map((g, k) => (
           <motion.figure
             key={g}
             initial={{ y: 50, opacity: 0 }}
@@ -95,8 +99,10 @@ export default function ProjectPage({ slug }: { slug: string }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={g} alt={`${project.title} gallery ${k + 1}`} loading="lazy" className="h-auto w-full" />
           </motion.figure>
-        ))}
-      </section>
+            ))}
+          </section>
+        );
+      })()}
 
       {/* see more */}
       <section className="mx-auto max-w-6xl px-4 pb-24 pt-20 sm:px-10 sm:pt-28">

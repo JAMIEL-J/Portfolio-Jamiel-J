@@ -49,7 +49,7 @@ export const projects: Project[] = [
     img: L("jpmc-cover.jpg"),
     thumb: L("jpmc-cover.jpg"),
     align: "50% 50%",
-    gallery: [L("jpmc-cover.jpg"), L("jpmc-1.png"), L("jpmc-2.png"), L("jpmc-3.png")],
+    gallery: [L("jpmc-1.png"), L("jpmc-2.png"), L("jpmc-3.png")],
     url: "https://github.com/JAMIEL-J/JPMorgan-Chase-Net-Interest-Income-Deposit-Beta-Attribution-Model",
   },
   {
@@ -68,7 +68,7 @@ export const projects: Project[] = [
     img: L("citi-cover.jpg"),
     thumb: L("citi-cover.jpg"),
     align: "50% 50%",
-    gallery: [L("citi-cover.jpg"), L("citi-2.png"), L("citi-main.png")],
+    gallery: [L("citi-2.png"), L("citi-main.png")],
     url: "https://github.com/JAMIEL-J/Citigroup-FY2025-Operating-Expense-Variance-Capital-Analysis",
   },
   {
@@ -88,7 +88,6 @@ export const projects: Project[] = [
     thumb: L("hubspot-cover.jpg"),
     align: "50% 50%",
     gallery: [
-      L("hubspot-cover.jpg"),
       L("hubspot-1.png"),
       L("hubspot-2.png"),
       L("hubspot-3.png"),
@@ -112,7 +111,7 @@ export const projects: Project[] = [
     img: L("anthropic-cover.jpg"),
     thumb: L("anthropic-cover.jpg"),
     align: "50% 50%",
-    gallery: [L("anthropic-cover.jpg")],
+    gallery: [],
     url: "https://github.com/JAMIEL-J/anthropic-valuation-stress-test",
   },
   {
@@ -132,7 +131,6 @@ export const projects: Project[] = [
     thumb: L("credit-cover.jpg"),
     align: "50% 50%",
     gallery: [
-      L("credit-cover.jpg"),
       L("credit-2.png"),
       L("credit-3.png"),
       L("credit-4.png"),
@@ -158,7 +156,7 @@ export const projects: Project[] = [
     img: L("pc-auto-cover.jpg"),
     thumb: L("pc-auto-cover.jpg"),
     align: "50% 50%",
-    gallery: [L("pc-auto-cover.jpg"), L("pc-auto-1.png"), L("pc-auto-2.png"), L("pc-auto-3.png")],
+    gallery: [L("pc-auto-1.png"), L("pc-auto-2.png"), L("pc-auto-3.png")],
     url: "https://github.com/JAMIEL-J/pc-auto-underwriting-profitability-analytics",
   },
   {
@@ -177,7 +175,7 @@ export const projects: Project[] = [
     img: L("demand-cover.jpg"),
     thumb: L("demand-cover.jpg"),
     align: "50% 50%",
-    gallery: [L("demand-cover.jpg"), L("demand-main2.png"), L("demand-2.png"), L("demand-3.png")],
+    gallery: [L("demand-main2.png"), L("demand-2.png"), L("demand-3.png")],
     url: "https://github.com/JAMIEL-J/Demand-Forecasting-and-Inventory-Optimization",
   },
   {
@@ -197,7 +195,6 @@ export const projects: Project[] = [
     thumb: L("conversion-cover.jpg"),
     align: "50% 50%",
     gallery: [
-      L("conversion-cover.jpg"),
       L("conversion-revenue-2.png"),
       L("conversion-revenue-3.png"),
       L("conversion-revenue-main.png"),
@@ -221,7 +218,6 @@ export const projects: Project[] = [
     thumb: L("churn-cover.jpg"),
     align: "50% 50%",
     gallery: [
-      L("churn-cover.jpg"),
       L("churn-3.png"),
       L("churn-5.png"),
       L("churn-6.png"),
@@ -245,7 +241,7 @@ export const projects: Project[] = [
     img: L("sales-cover.jpg"),
     thumb: L("sales-cover.jpg"),
     align: "50% 50%",
-    gallery: [L("sales-cover.jpg"), L("sales-1.png"), L("sales-2.png"), L("sales-main.png")],
+    gallery: [L("sales-1.png"), L("sales-2.png"), L("sales-main.png")],
     url: "https://github.com/JAMIEL-J/Sales-performance-Optimization",
   },
 ];
