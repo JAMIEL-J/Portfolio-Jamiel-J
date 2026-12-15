@@ -258,6 +258,20 @@ export function Hero() {
           >
             Meet the Analyst
           </motion.h1>
+
+          <motion.div
+            initial={{ y: 12, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+            className="mt-4 flex items-center justify-between sm:mt-5"
+          >
+            <span className="font-figtree text-[11px] font-medium uppercase tracking-[0.14em] text-[#111315]/80 sm:text-[12px]">
+              JAMIEL J
+            </span>
+            <span className="font-figtree text-[11px] font-medium uppercase tracking-[0.14em] text-[#111315]/80 sm:text-[12px]">
+              EST. 2024
+            </span>
+          </motion.div>
         </motion.div>
       </div>
 
@@ -275,30 +289,6 @@ export function Hero() {
           transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
           className="h-[72svh] sm:h-[82svh] w-auto max-w-none object-contain object-bottom drop-shadow-[0_18px_36px_rgba(17,19,21,0.12)]"
         />
-      </motion.div>
-
-      {/* LAYER 3 (Bottom rails): JAMIEL J. + normal-weight Jamiel J | EST. 2024 */}
-      <motion.div
-        initial={{ y: 16, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-        className="pointer-events-none absolute inset-x-0 bottom-6 z-30 mx-auto flex w-full max-w-7xl items-end justify-between px-5 sm:bottom-8 sm:px-10"
-      >
-        <div className="font-figtree text-[11px] font-medium uppercase leading-[1.3] tracking-[0.12em] text-[#111315]/85 sm:text-[12px]">
-          <p>JAMIEL</p>
-          <p>J.</p>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <span className="font-figtree text-[17px] font-semibold not-italic tracking-tight text-[#111315] sm:text-[20px]">
-            Jamiel J
-          </span>
-          <span className="h-6 w-px bg-black/20" />
-          <div className="font-figtree text-[10.5px] font-medium uppercase leading-[1.25] tracking-[0.12em] text-[#111315]/85 sm:text-[11.5px]">
-            <p>EST.</p>
-            <p>2024</p>
-          </div>
-        </div>
       </motion.div>
 
       {/* Interactive Bio Card — cursor following on desktop, bottom sheet on mobile */}
