@@ -2,7 +2,7 @@
 import { ProjectSection } from "./Work";
 import { projects } from "@/lib/projects";
 
-const picks = ["credit-risk", "hubspot-forecast", "demand-forecasting"];
+const picks = ["hubspot-forecast", "pc-auto-underwriting", "credit-risk"];
 
 /**
  * Home strip after About — same full sticky sections with cursor-following
