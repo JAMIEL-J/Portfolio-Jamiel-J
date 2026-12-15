@@ -24,10 +24,6 @@ function LiveClock() {
   return <span className="tabular-nums">{now || "—"}</span>;
 }
 
-/**
- * Shared footer for all pages: Book-a-Call pill, contact row,
- * glass statement card with live clock, giant faded name.
- */
 function BackToTop() {
   const [show, setShow] = useState(false);
   useEffect(() => {
@@ -46,7 +42,7 @@ function BackToTop() {
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.12] bg-[rgba(15,15,15,0.6)] font-manrope text-[18px] text-white/85 shadow-[0_8px_32px_0_rgba(0,0,0,0.35)] backdrop-blur-[12px] backdrop-saturate-[1.8] transition hover:bg-white/15 hover:text-white"
+          className="fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-black/15 bg-white/90 font-figtree text-[18px] text-[#111315] shadow-[0_8px_28px_rgba(17,19,21,0.12)] backdrop-blur-md transition hover:bg-[#111315] hover:text-white"
         >
           <span aria-hidden="true">↑</span>
         </motion.button>
@@ -54,6 +50,7 @@ function BackToTop() {
     </AnimatePresence>
   );
 }
+
 export function Footer() {
   const [hover, setHover] = useState(false);
   const moved = useRef(false);
@@ -79,9 +76,9 @@ export function Footer() {
         }
         setHover((v) => !v);
       }}
-      className="grain relative z-20 cursor-pointer overflow-hidden bg-[#0b0d0f] px-4 pb-6 pt-20 sm:px-8 sm:pt-28"
+      className="relative z-20 cursor-pointer overflow-hidden border-t border-black/10 bg-[#f5f5f3] px-4 pb-6 pt-20 text-[#111315] sm:px-8 sm:pt-28"
     >
-      {/* Book a Call pill */}
+      {/* Let's talk pill */}
       <motion.a
         href={`mailto:${site.email}`}
         initial={{ y: 60, opacity: 0 }}
@@ -90,21 +87,21 @@ export function Footer() {
         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
         whileHover={{ scale: 1.015 }}
         whileTap={{ scale: 0.99 }}
-        className="font-display mx-auto flex max-w-6xl items-center justify-center rounded-[999px] bg-[#f4f1ea] px-6 py-14 text-center text-[11vw] leading-none tracking-[-0.03em] text-black sm:py-20 sm:text-[7vw]"
+        className="font-figtree mx-auto flex max-w-6xl items-center justify-center rounded-[999px] bg-[#111315] px-6 py-14 text-center text-[11vw] font-medium leading-none tracking-[-0.03em] text-[#f5f5f3] transition hover:bg-black sm:py-20 sm:text-[7vw]"
       >
         Let&apos;s talk
       </motion.a>
 
       {/* contact row */}
-      <div className="mx-auto mt-6 flex max-w-6xl flex-wrap items-center justify-between gap-3 px-2 font-manrope text-[13px] text-white/80">
+      <div className="mx-auto mt-6 flex max-w-6xl flex-wrap items-center justify-between gap-3 px-2 font-figtree text-[13px] text-[#111315]/75">
         <p>
-          {site.email} <span className="mx-1.5 text-white/30">·</span> {site.phone}
+          {site.email} <span className="mx-1.5 text-[#111315]/30">·</span> {site.phone}
         </p>
         <p className="flex gap-3">
           {site.socials.map((s, i) => (
             <span key={s.label} className="flex gap-3">
-              {i > 0 && <span className="text-white/30">·</span>}
-              <a href={s.href} target="_blank" rel="noreferrer" className="transition hover:text-white">
+              {i > 0 && <span className="text-[#111315]/30">·</span>}
+              <a href={s.href} target="_blank" rel="noreferrer" className="transition hover:text-[#111315]">
                 {s.label}
               </a>
             </span>
@@ -114,15 +111,15 @@ export function Footer() {
 
       {/* Mobile static statement card */}
       <div className="mx-auto mt-10 max-w-6xl md:hidden">
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-md">
-          <p className="font-display text-[20px] leading-[1.3] tracking-tight text-white">
+        <div className="rounded-2xl border border-black/10 bg-white p-6 shadow-sm">
+          <p className="font-figtree text-[20px] font-medium leading-[1.3] tracking-tight text-[#111315]">
             Let&apos;s create something worth remembering.
           </p>
-          <div className="mt-8 flex flex-col gap-2 font-manrope text-[12.5px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col gap-2 font-figtree text-[12.5px] text-[#111315]/60 sm:flex-row sm:items-center sm:justify-between">
             <p>
-              Based in <span className="font-normal text-white">{site.location}</span>
+              Based in <span className="font-medium text-[#111315]">{site.location}</span>
             </p>
-            <div className="text-amber-300/90">
+            <div className="text-[#111315]/80">
               <LiveClock />
             </div>
           </div>
@@ -143,14 +140,14 @@ export function Footer() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ type: "spring", stiffness: 260, damping: 24 }}
-                className="w-[min(92vw,520px)] rounded-2xl border border-white/[0.12] bg-gradient-to-br from-[rgba(20,22,24,0.9)] via-[rgba(15,15,15,0.7)] to-[#1c2a34]/60 p-7 shadow-[0_8px_32px_0_rgba(0,0,0,0.15)] backdrop-blur-[12px] backdrop-saturate-[1.8] sm:p-9"
+                className="w-[min(92vw,520px)] rounded-2xl border border-black/10 bg-white/92 p-7 shadow-[0_18px_48px_rgba(17,19,21,0.14)] backdrop-blur-xl sm:p-9"
               >
-                <p className="font-display max-w-[300px] text-[24px] leading-[1.25] tracking-tight text-white sm:text-[26px]">
+                <p className="font-figtree max-w-[300px] text-[24px] font-medium leading-[1.25] tracking-tight text-[#111315] sm:text-[26px]">
                   Let&apos;s create something worth remembering.
                 </p>
-                <div className="mt-14 flex items-center justify-between font-manrope text-[13.5px] text-white/60">
+                <div className="mt-14 flex items-center justify-between font-figtree text-[13.5px] text-[#111315]/60">
                   <p>
-                    Based in <span className="font-normal text-white">{site.location}</span>
+                    Based in <span className="font-medium text-[#111315]">{site.location}</span>
                   </p>
                   <LiveClock />
                 </div>
@@ -167,16 +164,16 @@ export function Footer() {
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: true, margin: "-10% 0px" }}
         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-        className="font-display pointer-events-none mt-10 select-none whitespace-nowrap text-center uppercase leading-[0.85] tracking-[-0.03em] sm:tracking-[-0.045em] text-white/[0.13]"
+        className="font-figtree pointer-events-none mt-10 select-none whitespace-nowrap text-center font-semibold uppercase leading-[0.85] tracking-[-0.03em] sm:tracking-[-0.045em] text-[#111315]/[0.07]"
         style={{ fontSize: "clamp(3rem, 15vw, 18vw)" }}
       >
         {site.fullName}
       </motion.h2>
 
       {/* credits */}
-      <div className="mx-auto mt-4 flex max-w-6xl flex-col items-center justify-between gap-2 px-2 text-center font-manrope text-[11.5px] text-white/40 sm:flex-row sm:text-left">
+      <div className="mx-auto mt-4 flex max-w-6xl flex-col items-center justify-between gap-2 px-2 text-center font-figtree text-[11.5px] text-[#111315]/45 sm:flex-row sm:text-left">
         <p>
-          Designed in Next.js by <span className="text-white/70">Jamiel</span>
+          Designed in Next.js by <span className="text-[#111315]/75">Jamiel</span>
         </p>
         <p>© 2026 All rights reserved</p>
       </div>
