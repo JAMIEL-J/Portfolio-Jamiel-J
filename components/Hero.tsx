@@ -175,7 +175,7 @@ export function Navbar() {
   );
 }
 
-/* ---------- Editorial Full-Bleed Light Hero ---------- */
+/* ---------- Layered Depth Light Hero (Cutout in front of Headline) ---------- */
 export function Hero() {
   const { scrollY } = useScroll();
   const [vh, setVh] = useState(1);
@@ -188,8 +188,9 @@ export function Hero() {
   const raw = useTransform(scrollY, [0, vh], [0, 1]);
   const p = useSpring(raw, { stiffness: 65, damping: 30, mass: 0.8 });
 
-  const imgY = useTransform(p, [0, 1], ["0vh", "-14vh"]);
-  const imgScale = useTransform(p, [0, 1], [1, 1.08]);
+  const imgY = useTransform(p, [0, 1], ["0vh", "-12vh"]);
+  const imgScale = useTransform(p, [0, 1], [1, 1.06]);
+  const titleY = useTransform(p, [0, 1], ["0vh", "-22vh"]);
   const cardY = useTransform(p, [0, 1], ["0vh", "-30vh"]);
 
   const mx = useMotionValue(0);
@@ -197,8 +198,9 @@ export function Hero() {
   const smx = useSpring(mx, { stiffness: 60, damping: 20, mass: 0.5 });
   const smy = useSpring(my, { stiffness: 60, damping: 20, mass: 0.5 });
 
-  const imgMX = useTransform(smx, (v) => v * 14);
+  const imgMX = useTransform(smx, (v) => v * 16);
   const imgMY = useTransform(smy, (v) => v * 10);
+  const titleMX = useTransform(smx, (v) => v * -18);
 
   const [revealed, setRevealed] = useState(false);
   const moved = useRef(false);
@@ -230,71 +232,74 @@ export function Hero() {
         }
         setRevealed((v) => !v);
       }}
-      className="sticky top-0 z-[1] h-[100svh] cursor-pointer overflow-hidden bg-[#f5f5f3] text-[#111315]"
+      className="sticky top-0 z-[1] h-[100svh] cursor-pointer overflow-hidden bg-[radial-gradient(circle_at_50%_58%,#ffffff_0%,#eaeae7_60%,#f5f5f3_100%)] text-[#111315]"
     >
-      {/* Full-bleed background portrait */}
-      <motion.div
-        style={{ y: imgY, scale: imgScale }}
-        className="absolute inset-0 will-change-transform"
-      >
-        <motion.div style={{ x: imgMX, y: imgMY }} className="absolute inset-[-2%]">
-          <motion.img
-            src="/hero.jpg?v=2"
-            alt="Jamiel J — Data & Financial Analyst"
-            initial={{ scale: 1.04, opacity: 1 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-            className="h-full w-full object-cover object-[50%_18%]"
-          />
-        </motion.div>
-      </motion.div>
+      {/* LAYER 1 (Back): Top metadata + "Meet the Analyst" behind the cutout */}
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col px-5 pt-20 sm:px-10 sm:pt-8">
+        <div className="flex items-center justify-between">
+          <span className="font-figtree text-[11px] font-medium uppercase tracking-[0.14em] text-[#111315]/75 sm:text-[12px]">
+            DATA &amp; FINANCIAL ANALYST
+          </span>
+          <span className="font-figtree text-[11px] font-medium tracking-[0.08em] text-[#111315]/75 sm:text-[12px]">
+            2026
+          </span>
+        </div>
 
-      {/* Editorial text overlaid inside the hero image */}
-      <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-between px-5 pb-8 pt-20 sm:px-10 sm:pb-10 sm:pt-8">
-        <div>
-          <div className="flex items-center justify-between">
-            <span className="font-figtree text-[11px] font-medium uppercase tracking-[0.14em] text-[#111315]/80 sm:text-[12px]">
-              DATA &amp; FINANCIAL ANALYST
-            </span>
-            <span className="font-figtree text-[11px] font-medium tracking-[0.08em] text-[#111315]/80 sm:text-[12px]">
-              2026
-            </span>
-          </div>
-
+        <motion.div
+          style={{ y: titleY, x: titleMX }}
+          className="mt-10 sm:mt-14 will-change-transform"
+        >
           <motion.h1
             initial={{ y: 24, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-5 font-figtree text-center font-medium leading-[0.96] tracking-[-0.04em] text-[#111315] sm:mt-8"
-            style={{ fontSize: "clamp(2.65rem, 8.6vw, 7.25rem)" }}
+            className="font-figtree text-center font-medium leading-[0.94] tracking-[-0.04em] text-[#111315] select-none"
+            style={{ fontSize: "clamp(2.85rem, 10vw, 8.5rem)" }}
           >
             Meet the Analyst
           </motion.h1>
-        </div>
-
-        <motion.div
-          initial={{ y: 16, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-          className="flex items-end justify-between"
-        >
-          <div className="font-figtree text-[11px] font-medium uppercase leading-[1.3] tracking-[0.12em] text-[#111315]/85 sm:text-[12px]">
-            <p>JAMIEL</p>
-            <p>J.</p>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <span className="font-figtree text-[17px] font-semibold not-italic tracking-tight text-[#111315] sm:text-[20px]">
-              Jamiel J
-            </span>
-            <span className="h-6 w-px bg-black/20" />
-            <div className="font-figtree text-[10.5px] font-medium uppercase leading-[1.25] tracking-[0.12em] text-[#111315]/85 sm:text-[11.5px]">
-              <p>EST.</p>
-              <p>2024</p>
-            </div>
-          </div>
         </motion.div>
       </div>
+
+      {/* LAYER 2 (Front): Transparent portrait cutout overlapping in front of the headline */}
+      <motion.div
+        style={{ y: imgY, scale: imgScale }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center will-change-transform"
+      >
+        <motion.img
+          src="/hero-cutout.png"
+          alt="Jamiel J — Data & Financial Analyst"
+          style={{ x: imgMX, y: imgMY }}
+          initial={{ scale: 1.03, opacity: 1 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+          className="h-[72svh] sm:h-[82svh] w-auto max-w-none object-contain object-bottom drop-shadow-[0_18px_36px_rgba(17,19,21,0.12)]"
+        />
+      </motion.div>
+
+      {/* LAYER 3 (Bottom rails): JAMIEL J. + normal-weight Jamiel J | EST. 2024 */}
+      <motion.div
+        initial={{ y: 16, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+        className="pointer-events-none absolute inset-x-0 bottom-6 z-30 mx-auto flex w-full max-w-7xl items-end justify-between px-5 sm:bottom-8 sm:px-10"
+      >
+        <div className="font-figtree text-[11px] font-medium uppercase leading-[1.3] tracking-[0.12em] text-[#111315]/85 sm:text-[12px]">
+          <p>JAMIEL</p>
+          <p>J.</p>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <span className="font-figtree text-[17px] font-semibold not-italic tracking-tight text-[#111315] sm:text-[20px]">
+            Jamiel J
+          </span>
+          <span className="h-6 w-px bg-black/20" />
+          <div className="font-figtree text-[10.5px] font-medium uppercase leading-[1.25] tracking-[0.12em] text-[#111315]/85 sm:text-[11.5px]">
+            <p>EST.</p>
+            <p>2024</p>
+          </div>
+        </div>
+      </motion.div>
 
       {/* Interactive Bio Card — cursor following on desktop, bottom sheet on mobile */}
       <AnimatePresence>
