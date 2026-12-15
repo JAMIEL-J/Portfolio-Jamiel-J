@@ -247,8 +247,6 @@ export function Hero() {
             className="h-full w-full object-cover object-[50%_18%]"
           />
         </motion.div>
-        {/* Soft top scrim so dark editorial text stays crisp inside the image */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#f5f5f3]/85 via-[#f5f5f3]/25 to-transparent" />
       </motion.div>
 
       {/* Editorial text overlaid inside the hero image */}
