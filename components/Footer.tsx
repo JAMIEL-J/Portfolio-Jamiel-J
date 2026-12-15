@@ -173,7 +173,7 @@ export function Footer() {
       {/* credits */}
       <div className="mx-auto mt-4 flex max-w-6xl flex-col items-center justify-between gap-2 px-2 text-center font-figtree text-[11.5px] text-[#111315]/45 sm:flex-row sm:text-left">
         <p>
-          Designed in Next.js by <span className="text-[#111315]/75">Jamiel</span>
+          Designed by <span className="text-[#111315]/75">Jamiel J</span>
         </p>
         <p>© 2026 All rights reserved</p>
       </div>
