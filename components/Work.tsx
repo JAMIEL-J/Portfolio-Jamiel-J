@@ -57,11 +57,11 @@ export function ProjectSection({
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       onClick={() => router.push(`/work/${slug}`)}
-      className="grain relative cursor-pointer overflow-hidden bg-[#0b0d0f] md:sticky md:top-0 md:h-[100svh]"
+      className="relative cursor-pointer overflow-hidden bg-[#f5f5f3] md:sticky md:top-0 md:h-[100svh]"
     >
-      {/* Mobile (< md): uncropped 16:9 cover + clean card below */}
-      <div className="px-4 py-6 md:hidden">
-        <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#14171c] shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
+      {/* Mobile (< md): uncropped 16:9 cover + clean light card below */}
+      <div className="px-4 py-5 md:hidden">
+        <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_8px_28px_rgba(17,19,21,0.07)]">
           <div className="relative aspect-[16/9] w-full overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -71,19 +71,19 @@ export function ProjectSection({
               className="h-full w-full object-cover"
             />
           </div>
-          <div className="p-5">
+          <div className="border-t border-black/5 p-5">
             <div className="flex items-center justify-between">
-              <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 font-manrope text-[11px] text-white/80">
+              <span className="rounded-full border border-black/10 bg-[#f5f5f3] px-2.5 py-0.5 font-figtree text-[11px] font-medium text-[#111315]/75">
                 {index} · {year}
               </span>
-              <span className="font-manrope text-[11px] font-medium text-amber-300">
+              <span className="font-figtree text-[11px] font-semibold text-[#111315]">
                 View Project →
               </span>
             </div>
-            <h3 className="font-display mt-2.5 text-[20px] font-semibold tracking-tight text-white">
+            <h3 className="font-figtree mt-2.5 text-[20px] font-semibold tracking-tight text-[#111315]">
               {title}
             </h3>
-            <p className="mt-1 line-clamp-2 font-manrope text-[13px] font-light leading-snug text-white/70">
+            <p className="mt-1 line-clamp-2 font-figtree text-[13px] leading-snug text-[#111315]/65">
               {desc}
             </p>
           </div>
@@ -101,7 +101,7 @@ export function ProjectSection({
         />
       </motion.div>
 
-      {/* Desktop cursor-following details card */}
+      {/* Desktop cursor-following details card (Light Frosted Glass) */}
       <AnimatePresence>
         {hover && (
           <motion.div
@@ -114,24 +114,26 @@ export function ProjectSection({
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ type: "spring", stiffness: 260, damping: 24 }}
-                className="grid w-[min(92vw,720px)] overflow-hidden rounded-2xl border border-white/[0.12] bg-gradient-to-br from-[rgba(15,15,15,0.82)] via-[rgba(15,15,15,0.68)] to-[#1c2a34]/85 shadow-[0_8px_32px_0_rgba(0,0,0,0.15)] backdrop-blur-[12px] backdrop-saturate-[1.8] md:grid-cols-[1.05fr_1fr]"
+                className="grid w-[min(92vw,720px)] overflow-hidden rounded-2xl border border-black/10 bg-white/92 shadow-[0_20px_50px_rgba(17,19,21,0.16)] backdrop-blur-xl md:grid-cols-[1.05fr_1fr]"
               >
                 <div className="flex flex-col justify-between p-7 sm:p-9">
                   <div>
-                    <p className="font-display text-[28px] leading-none text-white">{title}</p>
+                    <p className="font-figtree text-[28px] font-semibold leading-none tracking-tight text-[#111315]">
+                      {title}
+                    </p>
                   </div>
-                  <p className="mt-16 font-manrope text-[15px] font-light leading-[1.6] text-white/80">
+                  <p className="mt-16 font-figtree text-[15px] leading-[1.6] text-[#111315]/75">
                     {desc}
                   </p>
                 </div>
-                <div className="relative m-2 ml-0 h-56 overflow-hidden rounded-xl md:h-auto md:min-h-[360px]">
+                <div className="relative m-2 ml-0 h-56 overflow-hidden rounded-xl border border-black/5 md:h-auto md:min-h-[360px]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={thumb}
                     alt={`${title} preview`}
                     className="absolute inset-0 h-full w-full object-cover"
                   />
-                  <span className="absolute left-3 top-3 rounded-full border border-white/[0.12] bg-[rgba(15,15,15,0.6)] px-3 py-1 font-manrope text-[12px] text-white/80 backdrop-blur-[12px]">
+                  <span className="absolute left-3 top-3 rounded-full border border-black/10 bg-white/90 px-3 py-1 font-figtree text-[12px] font-medium text-[#111315] backdrop-blur-md">
                     {index}
                   </span>
                 </div>
@@ -161,20 +163,20 @@ export function Work() {
         />
       ))}
 
-      <section id="about" className="relative z-20 bg-[#0e1113] px-5 py-24 sm:px-10 sm:py-32">
+      <section id="about" className="relative z-20 border-t border-black/10 bg-white px-5 py-24 sm:px-10 sm:py-32">
         <div className="mx-auto max-w-6xl">
           <motion.p
             initial={{ y: 40, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true, margin: "-10% 0px" }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display w-full text-center text-[28px] leading-[1.2] tracking-[-0.02em] sm:text-[40px]"
+            className="font-figtree w-full text-center text-[28px] font-medium leading-[1.2] tracking-[-0.02em] sm:text-[40px]"
           >
-            <span className="text-white">
+            <span className="text-[#111315]">
               I&apos;m Jamiel — a data analyst from Pudukkottai, Tamil Nadu, focused on
               financial modeling, FP&amp;A, and everything data.
             </span>{" "}
-            <span className="text-white/40">
+            <span className="font-normal text-[#111315]/45">
               I&apos;ve built an 18-quarter NII attribution model for JPMorgan Chase, a 30-quarter
               rolling forecast engine for HubSpot, a Citigroup FY2025 variance model, and
               credit-risk stress tests on a $7.5B book. B.Tech IT (M.I.E.T) · trained at BY8LABS
@@ -187,7 +189,7 @@ export function Work() {
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display mt-16 text-[22px] tracking-tight text-white"
+            className="font-figtree mt-16 text-[22px] font-semibold tracking-tight text-[#111315]"
           >
             Skills
           </motion.h3>
@@ -205,11 +207,11 @@ export function Work() {
                 viewport={{ once: true, margin: "-8% 0px" }}
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: gi * 0.07 }}
               >
-                <p className="font-manrope text-[15px] font-normal text-white">{g.title}</p>
+                <p className="font-figtree text-[15px] font-semibold text-[#111315]">{g.title}</p>
                 <ul className="mt-4 space-y-2.5">
                   {g.items.map((s) => (
-                    <li key={s} className="flex gap-2.5 font-manrope text-[13.5px] font-light text-white/55 transition-colors hover:text-white/85">
-                      <span className="text-white/30">•</span> {s}
+                    <li key={s} className="flex gap-2.5 font-figtree text-[13.5px] text-[#111315]/65 transition-colors hover:text-[#111315]">
+                      <span className="text-[#111315]/30">•</span> {s}
                     </li>
                   ))}
                 </ul>
@@ -223,13 +225,13 @@ export function Work() {
               whileInView={{ y: 0, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display text-[22px] tracking-tight text-white"
+              className="font-figtree text-[22px] font-semibold tracking-tight text-[#111315]"
             >
               Selected Works
             </motion.h3>
             <a
               href="/work"
-              className="rounded-full bg-white/10 px-4 py-1.5 font-manrope text-[12.5px] text-white/80 transition hover:bg-[#f4f1ea] hover:text-black"
+              className="rounded-full border border-black/15 bg-[#f5f5f3] px-4 py-1.5 font-figtree text-[12.5px] font-medium text-[#111315] transition hover:bg-[#111315] hover:text-white"
             >
               All projects →
             </a>
@@ -247,13 +249,13 @@ export function Work() {
                   transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: si * 0.07 }}
                   className="group block"
                 >
-                  <p className="font-manrope text-[15px] font-normal text-white transition group-hover:underline">
+                  <p className="font-figtree text-[15px] font-semibold text-[#111315] transition group-hover:underline">
                     {p.title}
                   </p>
-                  <p className="mt-1 font-manrope text-[13px] text-white/45">
+                  <p className="mt-1 font-figtree text-[13px] text-[#111315]/50">
                     {p.category} · {p.scope}
                   </p>
-                  <p className="mt-4 font-manrope text-[13.5px] font-light leading-[1.65] text-white/60">
+                  <p className="mt-4 font-figtree text-[13.5px] leading-[1.65] text-[#111315]/65">
                     {p.desc}
                   </p>
                 </motion.a>
