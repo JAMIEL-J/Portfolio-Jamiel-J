@@ -7,13 +7,14 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        hero: "#6b8aa5",
-        ink: "#101418",
-        cream: "#f4f1ea"
+        hero: "#f5f5f3",
+        ink: "#111315",
+        cream: "#f5f5f3"
       },
       fontFamily: {
-        jakarta: ["var(--font-jakarta)", "sans-serif"],
-        manrope: ["var(--font-manrope)", "sans-serif"]
+        figtree: ["var(--font-figtree)", "sans-serif"],
+        jakarta: ["var(--font-figtree)", "sans-serif"],
+        manrope: ["var(--font-figtree)", "sans-serif"]
       }
     }
   },
