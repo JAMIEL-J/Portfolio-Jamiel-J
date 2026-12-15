@@ -175,7 +175,7 @@ export function Navbar() {
   );
 }
 
-/* ---------- Editorial Light Hero (inspired by reference) ---------- */
+/* ---------- Editorial Full-Bleed Light Hero ---------- */
 export function Hero() {
   const { scrollY } = useScroll();
   const [vh, setVh] = useState(1);
@@ -188,7 +188,7 @@ export function Hero() {
   const raw = useTransform(scrollY, [0, vh], [0, 1]);
   const p = useSpring(raw, { stiffness: 65, damping: 30, mass: 0.8 });
 
-  const imgY = useTransform(p, [0, 1], ["0vh", "-12vh"]);
+  const imgY = useTransform(p, [0, 1], ["0vh", "-14vh"]);
   const imgScale = useTransform(p, [0, 1], [1, 1.08]);
   const cardY = useTransform(p, [0, 1], ["0vh", "-30vh"]);
 
@@ -230,70 +230,71 @@ export function Hero() {
         }
         setRevealed((v) => !v);
       }}
-      className="sticky top-0 z-[1] flex h-[100svh] cursor-pointer flex-col overflow-hidden bg-[#f5f5f3] text-[#111315]"
+      className="sticky top-0 z-[1] h-[100svh] cursor-pointer overflow-hidden bg-[#f5f5f3] text-[#111315]"
     >
-      {/* Top editorial metadata strip */}
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 pt-20 sm:px-10 sm:pt-8">
-        <span className="font-figtree text-[11px] font-medium uppercase tracking-[0.14em] text-[#111315]/75 sm:text-[12px]">
-          DATA &amp; FINANCIAL ANALYST
-        </span>
-        <span className="font-figtree text-[11px] font-medium tracking-[0.08em] text-[#111315]/75 sm:text-[12px]">
-          2026
-        </span>
-      </div>
+      {/* Full-bleed background portrait */}
+      <motion.div
+        style={{ y: imgY, scale: imgScale }}
+        className="absolute inset-0 will-change-transform"
+      >
+        <motion.div style={{ x: imgMX, y: imgMY }} className="absolute inset-[-2%]">
+          <motion.img
+            src="/hero.jpg?v=2"
+            alt="Jamiel J — Data & Financial Analyst"
+            initial={{ scale: 1.04, opacity: 1 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+            className="h-full w-full object-cover object-[50%_18%]"
+          />
+        </motion.div>
+        {/* Soft top scrim so dark editorial text stays crisp inside the image */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#f5f5f3]/85 via-[#f5f5f3]/25 to-transparent" />
+      </motion.div>
 
-      {/* Centerpiece display headline + left/right signature rails */}
-      <div className="mx-auto w-full max-w-7xl px-5 pb-4 pt-6 sm:px-10 sm:pb-6 sm:pt-10">
-        <motion.h1
-          initial={{ y: 28, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="font-figtree text-center font-medium leading-[0.96] tracking-[-0.04em] text-[#111315]"
-          style={{ fontSize: "clamp(2.65rem, 8.6vw, 7.25rem)" }}
-        >
-          Meet the Analyst
-        </motion.h1>
+      {/* Editorial text overlaid inside the hero image */}
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-between px-5 pb-8 pt-20 sm:px-10 sm:pb-10 sm:pt-8">
+        <div>
+          <div className="flex items-center justify-between">
+            <span className="font-figtree text-[11px] font-medium uppercase tracking-[0.14em] text-[#111315]/80 sm:text-[12px]">
+              DATA &amp; FINANCIAL ANALYST
+            </span>
+            <span className="font-figtree text-[11px] font-medium tracking-[0.08em] text-[#111315]/80 sm:text-[12px]">
+              2026
+            </span>
+          </div>
+
+          <motion.h1
+            initial={{ y: 24, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-5 font-figtree text-center font-medium leading-[0.96] tracking-[-0.04em] text-[#111315] sm:mt-8"
+            style={{ fontSize: "clamp(2.65rem, 8.6vw, 7.25rem)" }}
+          >
+            Meet the Analyst
+          </motion.h1>
+        </div>
 
         <motion.div
           initial={{ y: 16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-          className="mt-4 flex items-end justify-between sm:mt-6"
+          className="flex items-end justify-between"
         >
-          <div className="font-figtree text-[11px] font-medium uppercase leading-[1.3] tracking-[0.12em] text-[#111315]/80 sm:text-[12px]">
+          <div className="font-figtree text-[11px] font-medium uppercase leading-[1.3] tracking-[0.12em] text-[#111315]/85 sm:text-[12px]">
             <p>JAMIEL</p>
             <p>J.</p>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="font-figtree text-[17px] font-semibold italic tracking-tight text-[#111315] sm:text-[20px]">
+            <span className="font-figtree text-[17px] font-semibold not-italic tracking-tight text-[#111315] sm:text-[20px]">
               Jamiel J
             </span>
             <span className="h-6 w-px bg-black/20" />
-            <div className="font-figtree text-[10.5px] font-medium uppercase leading-[1.25] tracking-[0.12em] text-[#111315]/80 sm:text-[11.5px]">
+            <div className="font-figtree text-[10.5px] font-medium uppercase leading-[1.25] tracking-[0.12em] text-[#111315]/85 sm:text-[11.5px]">
               <p>EST.</p>
               <p>2024</p>
             </div>
           </div>
-        </motion.div>
-      </div>
-
-      {/* Lower studio portrait frame */}
-      <div className="relative min-h-0 flex-1 w-full overflow-hidden">
-        <motion.div
-          style={{ y: imgY, scale: imgScale }}
-          className="absolute inset-0 will-change-transform"
-        >
-          <motion.div style={{ x: imgMX, y: imgMY }} className="absolute inset-[-2%]">
-            <motion.img
-              src="/hero.jpg"
-              alt="Jamiel J — Data & Financial Analyst"
-              initial={{ scale: 1.08, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              className="h-full w-full object-cover object-[50%_18%]"
-            />
-          </motion.div>
         </motion.div>
       </div>
 
