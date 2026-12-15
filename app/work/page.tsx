@@ -33,7 +33,7 @@ function WorkCard({
       whileHover={{ y: -6 }}
       viewport={{ once: true, margin: "-8% 0px" }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: (i % 2) * 0.08 }}
-      className="group relative block overflow-hidden rounded-2xl bg-white/5 border border-white/10"
+      className="group relative block overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_6px_24px_rgba(17,19,21,0.06)]"
     >
       <div className="relative aspect-[16/9] overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -45,11 +45,11 @@ function WorkCard({
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
       </div>
-      <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-[#0b0d0f]/80 px-5 py-3.5 backdrop-blur-[14px]">
-        <span className="font-manrope text-[15px] sm:text-[16px] font-medium leading-snug text-white">
+      <div className="flex items-center justify-between gap-3 border-t border-black/10 bg-white px-5 py-3.5">
+        <span className="font-figtree text-[15px] sm:text-[16px] font-semibold leading-snug text-[#111315]">
           {title}
         </span>
-        <span className="shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-manrope text-[11px] uppercase tracking-wider text-white/65">
+        <span className="shrink-0 rounded-full border border-black/10 bg-[#f5f5f3] px-2.5 py-0.5 font-figtree text-[11px] font-medium uppercase tracking-wider text-[#111315]/70">
           {category} · {scope}
         </span>
       </div>
@@ -71,7 +71,7 @@ export default function WorkPage() {
   const tabs: FilterTab[] = ["All", "Finance", "Analytics"];
 
   return (
-    <main className="relative bg-[#0b0d0f]">
+    <main className="relative bg-[#f5f5f3] text-[#111315]">
       <SmoothScroll />
       <Navbar />
       <section className="w-full px-4 pb-24 pt-20 sm:px-8 sm:pt-36">
@@ -80,7 +80,7 @@ export default function WorkPage() {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-6 sm:mb-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 font-manrope text-[13px] text-white/80 backdrop-blur-[12px] transition hover:bg-white/15 hover:text-white group"
+          className="group mb-6 sm:mb-8 inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-4 py-2 font-figtree text-[13px] font-medium text-[#111315]/80 shadow-sm transition hover:bg-[#111315] hover:text-white"
         >
           <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:-translate-x-1">←</span> Home
         </motion.a>
@@ -88,7 +88,7 @@ export default function WorkPage() {
           initial={{ y: 40, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display text-[36px] leading-[42px] tracking-[-0.03em] text-white sm:text-[80px] sm:leading-[88px]"
+          className="font-figtree text-[36px] font-medium leading-[42px] tracking-[-0.03em] text-[#111315] sm:text-[80px] sm:leading-[88px]"
         >
           Selected Work
         </motion.h1>
@@ -96,7 +96,7 @@ export default function WorkPage() {
           initial={{ y: 24, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-          className="mt-4 max-w-xl font-manrope text-[16px] font-light leading-[21px] text-white/55"
+          className="mt-4 max-w-xl font-figtree text-[16px] leading-[22px] text-[#111315]/60"
         >
           A collection of projects spanning finance, FP&amp;A, and analytics — built on the same Python, SQL, and BI discipline.
         </motion.p>
@@ -119,10 +119,10 @@ export default function WorkPage() {
                   setActiveTab(tab);
                   if (tab !== "All") setShowAll(false);
                 }}
-                className={`rounded-full px-4 py-2 font-manrope text-[13px] transition ${
+                className={`rounded-full px-4 py-2 font-figtree text-[13px] font-medium transition ${
                   active
-                    ? "bg-[#f4f1ea] text-black font-medium"
-                    : "border border-white/15 bg-white/5 text-white/75 hover:bg-white/10 hover:text-white"
+                    ? "bg-[#111315] text-white"
+                    : "border border-black/15 bg-white text-[#111315]/75 hover:bg-black/5 hover:text-[#111315]"
                 }`}
               >
                 {label}
@@ -143,7 +143,7 @@ export default function WorkPage() {
               <button
                 type="button"
                 onClick={() => setShowAll(true)}
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-3 font-manrope text-[14px] font-medium text-white transition hover:bg-[#f4f1ea] hover:text-black"
+                className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-6 py-3 font-figtree text-[14px] font-medium text-[#111315] shadow-sm transition hover:bg-[#111315] hover:text-white"
               >
                 All projects (10) ↓
               </button>
@@ -154,8 +154,8 @@ export default function WorkPage() {
         {activeTab === "All" && showAll && (
           <div className="mt-12 space-y-14">
             <div>
-              <h2 className="font-display text-[22px] tracking-tight text-white sm:text-[28px]">
-                Finance <span className="font-manrope text-[14px] font-normal text-white/45">· 01–05</span>
+              <h2 className="font-figtree text-[22px] font-semibold tracking-tight text-[#111315] sm:text-[28px]">
+                Finance <span className="font-figtree text-[14px] font-normal text-[#111315]/45">· 01–05</span>
               </h2>
               <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
                 {financeProjects.map((p, i) => (
@@ -165,8 +165,8 @@ export default function WorkPage() {
             </div>
 
             <div>
-              <h2 className="font-display text-[22px] tracking-tight text-white sm:text-[28px]">
-                Analytics <span className="font-manrope text-[14px] font-normal text-white/45">· 01–05</span>
+              <h2 className="font-figtree text-[22px] font-semibold tracking-tight text-[#111315] sm:text-[28px]">
+                Analytics <span className="font-figtree text-[14px] font-normal text-[#111315]/45">· 01–05</span>
               </h2>
               <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
                 {analyticsProjects.map((p, i) => (
@@ -179,7 +179,7 @@ export default function WorkPage() {
               <button
                 type="button"
                 onClick={() => setShowAll(false)}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 font-manrope text-[14px] text-white/80 transition hover:bg-white/15 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-6 py-3 font-figtree text-[14px] font-medium text-[#111315] shadow-sm transition hover:bg-[#111315] hover:text-white"
               >
                 Show Top 5 ↑
               </button>
