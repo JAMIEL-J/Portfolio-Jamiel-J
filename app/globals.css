@@ -22,36 +22,36 @@ html.lenis body {
 }
 
 html, body {
-  background: #6b8aa5;
+  background: #f5f5f3;
   overscroll-behavior-y: none;
 }
 
 body {
-  font-family: var(--font-manrope), sans-serif;
-  font-weight: 350;
+  font-family: var(--font-figtree), sans-serif;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
-  color: #f4f1ea;
+  color: #111315;
   overflow-x: clip;
 }
 
 .font-display {
-  font-family: var(--font-jakarta), sans-serif;
-  font-weight: 400;
+  font-family: var(--font-figtree), sans-serif;
+  font-weight: 500;
 }
 
 ::selection {
-  background: #111;
-  color: #fff;
+  background: #111315;
+  color: #f5f5f3;
 }
 
-/* film grain */
+/* subtle editorial film grain */
 .grain::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.22;
-  mix-blend-mode: overlay;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -62,7 +62,7 @@ body {
 /* keyboard focus — visible on every interactive element */
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid rgba(251, 191, 36, 0.9);
+  outline: 2px solid #111315;
   outline-offset: 3px;
   border-radius: 999px;
 }
