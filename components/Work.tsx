@@ -10,8 +10,8 @@ const projects = [
     title: "Citigroup Expense Variance",
     year: "2025",
     desc: "Excel FP&A model explaining why Citigroup's operating expenses rose 2.9% in FY2025 — volume/rate splits, FY24→FY25 bridge, CET1 tied to the 10-K with live integrity checks.",
-    img: "/projects/citi-main.png",
-    thumb: "/projects/citi-2.png",
+    img: "/projects/citi-cover.jpg",
+    thumb: "/projects/citi-cover.jpg",
     url: "https://github.com/JAMIEL-J/Citigroup-FY2025-Operating-Expense-Variance-Capital-Analysis"
   },
   {
@@ -19,8 +19,8 @@ const projects = [
     title: "JPMorgan NII Attribution",
     year: "2026",
     desc: "JPMorgan Chase net interest income and deposit-beta attribution — 18 quarters, source-verified from SEC EDGAR + FRED in a formula-verified workbook.",
-    img: "/projects/jpmc-3.png",
-    thumb: "/projects/jpmc-1.png",
+    img: "/projects/jpmc-cover.jpg",
+    thumb: "/projects/jpmc-cover.jpg",
     url: "https://github.com/JAMIEL-J/JPMorgan-Chase-Net-Interest-Income-Deposit-Beta-Attribution-Model"
   },
 ];
@@ -81,7 +81,7 @@ export function ProjectSection({
       {/* full-bleed image with scroll parallax */}
       <motion.div style={{ y: bgY }} className="absolute -inset-y-[8%] inset-x-0 will-change-transform">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={img} alt={title} style={{ objectPosition: "50% 0%" }} className="h-full w-full object-cover" />
+        <img src={img} alt={title} style={{ objectPosition: "50% 50%" }} className="h-full w-full object-cover" />
       </motion.div>
 
       {/* Mobile-visible bottom overlay card (Static indicator on touch devices) */}
@@ -229,7 +229,7 @@ export function Work() {
             </a>
           </div>
           <div className="mt-8 grid grid-cols-1 gap-10 sm:grid-cols-3">
-            {["jpmc", "citi", "credit-risk"].map((slug, si) => {
+            {["jpmc", "citi", "pc-auto-underwriting"].map((slug, si) => {
               const p = allProjects.find((x) => x.slug === slug)!;
               return (
                 <motion.a
