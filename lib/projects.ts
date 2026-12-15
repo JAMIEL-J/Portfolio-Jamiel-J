@@ -158,7 +158,7 @@ export const projects: Project[] = [
     img: L("pc-auto-cover.jpg"),
     thumb: L("pc-auto-cover.jpg"),
     align: "50% 50%",
-    gallery: [L("pc-auto-cover.jpg")],
+    gallery: [L("pc-auto-cover.jpg"), L("pc-auto-1.png"), L("pc-auto-2.png"), L("pc-auto-3.png")],
     url: "https://github.com/JAMIEL-J/pc-auto-underwriting-profitability-analytics",
   },
   {
